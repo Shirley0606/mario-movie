@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>超級瑪利歐銀河電影版-中文版｜親子電影包場觀影行前通知</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #f8b800;
+  --gold-dark: #c88000;
+  --space-deep: #03010a;
+  --space-mid: #0a0520;
+  --space-blue: #0d1b4b;
+  --galaxy-purple: #3b1c6e;
+  --nebula-cyan: #00d4ff;
+  --nebula-purple: #c04df0;
+  --luma-yellow: #fff176;
+  --pipe: #4caf20;
+  --pipe-dark: #2d7210;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #03010a;
+  font-family: 'Noto Sans TC', sans-serif;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='20'%3E⭐%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+#starfield { position: fixed; inset: 0; z-index: -2; }
+
+.nebula-bg {
+  position: fixed; inset: 0; z-index: -2;
+  background: #06020f;
+}
+.nebula-overlay {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(59,28,110,0.65) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(139,26,107,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 5%,  rgba(0,60,160,0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,40,100,0.45) 0%, transparent 50%);
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+@keyframes nebulaDrift {
+  from { opacity: 0.8; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.04); }
+}
+
+@keyframes bounce    { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+@keyframes popIn     { 0%{transform:scale(0) rotate(-10deg);opacity:0}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1} }
+@keyframes slideUp   { from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1} }
+@keyframes twinkle   { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)} }
+@keyframes lumaFloat { 0%,100%{transform:translateY(0) rotate(0)}33%{transform:translateY(-10px) rotate(5deg)}66%{transform:translateY(-5px) rotate(-5deg)} }
+@keyframes glowPulse { 0%,100%{box-shadow:0 0 16px rgba(192,77,240,0.4),4px 4px 0 #000}50%{box-shadow:0 0 32px rgba(192,77,240,0.9),4px 4px 0 #000} }
+@keyframes rainbowGlow {
+  0%  { text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 24px #ff0080; }
+  33% { text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 24px #00d4ff; }
+  66% { text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 24px #c04df0; }
+  100%{ text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 24px #f8b800; }
+}
+
+.hero {
+  position: relative; text-align: center;
+  padding: 70px 20px 40px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(3,1,15,0.55) 0%, rgba(6,2,20,0.3) 60%, transparent 100%);
+}
+
+.luma-row { display:flex; justify-content:center; gap:16px; margin-bottom:20px; }
+.luma { font-size: 32px; display:inline-block; filter: drop-shadow(0 0 8px rgba(255,241,118,0.8)); animation: lumaFloat 3s ease-in-out infinite; }
+.luma:nth-child(2){animation-delay:.5s;font-size:24px}
+.luma:nth-child(3){animation-delay:1s}
+.luma:nth-child(4){animation-delay:1.5s;font-size:24px}
+.luma:nth-child(5){animation-delay:2s}
+
+.hero-eyebrow {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(7px, 1.5vw, 10px);
+  color: var(--nebula-cyan);
+  text-shadow: 0 0 10px var(--nebula-cyan), -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 20px rgba(0,0,0,0.8);
+  letter-spacing: 2px; margin-bottom: 16px; display: block;
+  word-break: break-word; padding: 0 8px;
+  animation: slideUp 0.5s ease both;
+}
+
+.hero-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(22px, 6vw, 72px);
+  color: var(--white);
+  text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, -4px 0 0 #000, 4px 0 0 #000, 0 -4px 0 #000, 0 4px 0 #000;
+  line-height: 1.7; margin-bottom: 14px;
+  animation: popIn 0.7s cubic-bezier(.36,.07,.19,.97) both, rainbowGlow 4s ease-in-out infinite 1s;
+}
+.hero-title .star { color: var(--luma-yellow); }
+
+.hero-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(8px, 2vw, 13px);
+  color: var(--luma-yellow);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 12px rgba(0,0,0,0.9);
+  letter-spacing: 2px; margin-bottom: 16px;
+  animation: slideUp 0.6s ease 0.1s both;
+}
+
+.galaxy-band { background: rgba(13,27,75,0.85); border-top: 3px solid rgba(192,77,240,0.6); border-bottom: 3px solid rgba(192,77,240,0.6); backdrop-filter: blur(8px); }
+.info-bar { display:flex; justify-content:center; flex-wrap:wrap; padding:14px 0; }
+.info-item { text-align:center; padding:10px 28px; position:relative; }
+.info-item:not(:last-child)::after { content:'✦'; position:absolute; right:-8px; top:50%; transform:translateY(-50%); color:var(--nebula-purple); font-size:12px; }
+.info-label { font-family:'Noto Sans TC',sans-serif; font-size:11px; font-weight:500; color:rgba(200,210,255,0.7); margin-bottom:5px; letter-spacing:2px; }
+.info-value { font-family:'Noto Sans TC',sans-serif; font-size:18px; font-weight:700; color:var(--luma-yellow); text-shadow:0 0 10px rgba(248,184,0,0.5); }
+
+.container { max-width:820px; margin:0 auto; padding:40px 20px 80px; }
+.section { margin-top:56px; animation:slideUp 0.5s ease both; }
+.section-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+
+.q-block {
+  width:48px; height:48px;
+  background: linear-gradient(135deg, var(--galaxy-purple), #6b2bbf);
+  border:3px solid #000; box-shadow:inset -3px -3px 0 rgba(0,0,0,0.4),4px 4px 0 #000;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Press Start 2P',monospace; font-size:20px; color:var(--luma-yellow);
+  flex-shrink:0; cursor:pointer; transition:transform 0.1s;
+  animation:glowPulse 2.5s ease-in-out infinite;
+}
+.q-block:active { transform:translateY(2px); }
+
+.section-title { font-family:'Press Start 2P',monospace; font-size:clamp(14px,3vw,22px); color:var(--white); text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000; line-height:1.5; }
+
+.notice-grid { display:grid; gap:10px; grid-template-columns: 1fr 1fr; }
+@media(max-width:600px){ .notice-grid { grid-template-columns: 1fr; } }
+.notice-card { background:rgba(10,5,32,0.85); border:2px solid rgba(192,77,240,0.3); border-left:4px solid var(--nebula-purple); box-shadow:4px 4px 0 #000; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; transition:transform 0.15s,border-color 0.15s; backdrop-filter:blur(4px); }
+.notice-card:hover { transform:translate(-2px,-2px); border-left-color:var(--nebula-cyan); }
+.notice-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+.notice-text { font-size:14px; line-height:1.9; color:#ccd6ff; }
+.notice-text strong { color:var(--luma-yellow); font-weight:700; }
+
+.timeline { position:relative; padding-left:60px; }
+.timeline::before { content:''; position:absolute; left:20px; top:0; bottom:0; width:16px; background:linear-gradient(180deg,var(--nebula-purple),var(--nebula-cyan),var(--nebula-purple)); border-left:3px solid #000; border-right:3px solid #000; box-shadow:0 0 12px rgba(192,77,240,0.5); }
+.timeline-item { position:relative; margin-bottom:14px; background:rgba(10,5,32,0.85); border:2px solid rgba(192,77,240,0.3); box-shadow:3px 3px 0 #000; padding:16px 18px; transition:transform 0.15s; backdrop-filter:blur(4px); }
+.timeline-item:hover { transform:translateX(4px); }
+.timeline-item::before { content:'★'; position:absolute; left:-36px; top:50%; transform:translateY(-50%); color:var(--luma-yellow); font-size:16px; text-shadow:0 0 8px rgba(255,241,118,0.8); animation:twinkle 2s ease-in-out infinite; }
+.timeline-time { font-family:'Noto Sans TC',sans-serif; font-size:22px; font-weight:700; color:var(--nebula-cyan); text-shadow:0 0 10px rgba(0,212,255,0.4); margin-bottom:5px; }
+.timeline-desc { font-size:14px; color:#ccd6ff; line-height:1.75; }
+.timeline-desc strong { color:var(--white); font-weight:700; }
+
+.lookup-box { background:rgba(8,3,24,0.92); border:2px solid rgba(192,77,240,0.5); box-shadow:6px 6px 0 #000,0 0 40px rgba(192,77,240,0.12); padding:36px 32px; position:relative; overflow:hidden; backdrop-filter:blur(8px); }
+.lookup-box::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--nebula-purple),var(--nebula-cyan),var(--luma-yellow),var(--nebula-cyan),var(--nebula-purple)); }
+.lookup-box::after { content:'🌟'; position:absolute; right:16px; bottom:12px; font-size:100px; opacity:0.04; pointer-events:none; }
+.lookup-desc { font-size:14px; color:#b8c8ff; margin-bottom:28px; line-height:1.9; margin-top:10px; }
+.lookup-desc strong { color:var(--luma-yellow); }
+.field-label { display:block; font-family:'Noto Sans TC',sans-serif; font-size:12px; font-weight:700; color:var(--nebula-cyan); margin-bottom:8px; letter-spacing:2px; text-shadow:0 0 8px rgba(0,212,255,0.4); }
+.field-input { width:100%; background:rgba(3,1,20,0.9); border:2px solid rgba(192,77,240,0.5); box-shadow:3px 3px 0 #000; color:var(--white); font-family:'Noto Sans TC',sans-serif; font-size:16px; font-weight:500; padding:13px 15px; outline:none; transition:border-color 0.2s,box-shadow 0.2s; border-radius:0; -webkit-appearance:none; -webkit-tap-highlight-color: transparent; }
+.field-input:focus { border-color:var(--nebula-cyan); box-shadow:3px 3px 0 #000,0 0 16px rgba(0,212,255,0.3); }
+.field-input::placeholder { color:rgba(180,190,255,0.3); font-size:13px; }
+
+.btn-lookup { width:100%; background:linear-gradient(135deg,var(--galaxy-purple) 0%,#7b2fd4 50%,var(--galaxy-purple) 100%); border:3px solid #000; box-shadow:4px 4px 0 #000,0 0 20px rgba(192,77,240,0.4); color:white; font-family:'Noto Sans TC',sans-serif; font-size:16px; font-weight:700; letter-spacing:3px; padding:16px; cursor:pointer; transition:transform 0.1s,box-shadow 0.1s; display:flex; align-items:center; justify-content:center; gap:12px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 52px; }
+.btn-lookup:hover { background:linear-gradient(135deg,#6b2bbf 0%,#9b3ff4 50%,#6b2bbf 100%); }
+.btn-lookup:active { transform:translate(4px,4px); box-shadow:0 0 0 #000; }
+
+.result-area { margin-top:24px; }
+
+.result-card { background:rgba(8,3,24,0.95); border:2px solid rgba(192,77,240,0.45); box-shadow:4px 4px 0 #000,0 0 30px rgba(192,77,240,0.15); padding:28px; animation:popIn 0.4s ease both; position:relative; overflow:hidden; backdrop-filter:blur(8px); }
+.result-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--nebula-purple),var(--nebula-cyan),var(--luma-yellow),var(--nebula-cyan),var(--nebula-purple)); }
+.result-card.checked-in { border-color:rgba(39,220,120,0.5); box-shadow:4px 4px 0 #000,0 0 30px rgba(39,220,120,0.15); }
+.result-card.checked-in::before { background:linear-gradient(90deg,#27dc78,#00d4ff,#27dc78); }
+
+.result-name { font-family:'Noto Sans TC',sans-serif; font-size:22px; font-weight:700; color:var(--white); margin-bottom:10px; margin-top:6px; }
+.result-status { display:inline-block; font-family:'Noto Sans TC',sans-serif; font-size:12px; font-weight:700; padding:5px 14px; border:2px solid #000; margin-bottom:20px; letter-spacing:1px; }
+.result-status.pending { background:var(--gold); color:#000; }
+.result-status.done    { background:#27dc78; color:#000; }
+
+.result-meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.meta-box { background:rgba(255,255,255,0.04); border:1px solid rgba(192,77,240,0.3); padding:14px; text-align:center; }
+.meta-label { font-family:'Noto Sans TC',sans-serif; font-size:11px; color:rgba(180,190,255,0.6); margin-bottom:6px; letter-spacing:1px; }
+.meta-value { font-family:'Noto Sans TC',sans-serif; font-size:16px; font-weight:700; color:var(--nebula-cyan); }
+
+.result-items { display:grid; gap:8px; margin-bottom:20px; }
+.result-item { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:500; color:#ccd6ff; padding:10px 14px; background:rgba(255,255,255,0.04); border:1px solid rgba(192,77,240,0.2); border-left:4px solid var(--luma-yellow); }
+
+.btn-checkin { width:100%; background:linear-gradient(135deg,#1a7a3c,#27dc78,#1a7a3c); border:3px solid #000; box-shadow:4px 4px 0 #000,0 0 20px rgba(39,220,120,0.25); color:#000; font-family:'Noto Sans TC',sans-serif; font-size:16px; font-weight:700; padding:16px; cursor:pointer; transition:transform 0.1s,box-shadow 0.1s; display:flex; align-items:center; justify-content:center; gap:8px; letter-spacing:2px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 52px; }
+.btn-checkin:hover { filter:brightness(1.15); }
+.btn-checkin:active { transform:translate(4px,4px); box-shadow:0 0 0 #000; }
+
+.checkin-success { text-align:center; padding:24px 20px; background:rgba(39,220,120,0.1); border:2px solid rgba(39,220,120,0.5); box-shadow:4px 4px 0 #000; color:#27dc78; font-family:'Noto Sans TC',sans-serif; font-size:17px; font-weight:700; line-height:2; letter-spacing:1px; }
+.error-msg { text-align:center; padding:20px; color:#ff6b6b; font-family:'Noto Sans TC',sans-serif; font-size:15px; font-weight:700; line-height:1.8; border:2px solid rgba(255,107,107,0.4); background:rgba(255,50,50,0.08); box-shadow:4px 4px 0 #000; }
+
+.ticket-wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; margin-top: -6px; }
+.ticket { background: linear-gradient(135deg, #0d0a2e 0%, #1a0a3e 40%, #0a1a3e 100%); border: 2px solid rgba(192,77,240,0.5); box-shadow: 0 0 40px rgba(192,77,240,0.2), 6px 6px 0 #000; position: relative; overflow: hidden; border-radius: 0; }
+.ticket::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(192,77,240,0.03) 3px, rgba(192,77,240,0.03) 4px); pointer-events: none; }
+.ticket-stripe { height: 6px; background: linear-gradient(90deg, #c04df0, #00d4ff, #fff176, #00d4ff, #c04df0); }
+.ticket-perf { display: flex; align-items: center; padding: 0 12px; margin: 0; position: relative; }
+.ticket-perf::before, .ticket-perf::after { content: ''; width: 20px; height: 20px; background: var(--space-deep); border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(192,77,240,0.4); }
+.perf-line { flex: 1; border-top: 2px dashed rgba(192,77,240,0.4); margin: 0 8px; }
+.ticket-main { display: grid; grid-template-columns: 1fr auto; gap: 0; }
+.ticket-left { padding: 20px 24px 24px; }
+.ticket-right { border-left: 2px dashed rgba(192,77,240,0.35); padding: 20px 20px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 120px; gap: 16px; background: rgba(192,77,240,0.05); }
+.ticket-movie-tag { font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--nebula-cyan); text-shadow: 0 0 8px var(--nebula-cyan); letter-spacing: 2px; margin-bottom: 8px; display: block; }
+.ticket-title { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(18px, 4vw, 26px); font-weight: 700; color: var(--white); line-height: 1.4; margin-bottom: 16px; }
+.ticket-title span { color: var(--luma-yellow); }
+.ticket-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.ticket-field-label { font-size: 10px; color: rgba(200,210,255,0.55); letter-spacing: 2px; margin-bottom: 4px; font-weight: 500; }
+.ticket-field-value { font-family: 'Noto Sans TC', sans-serif; font-size: 16px; font-weight: 700; color: var(--luma-yellow); text-shadow: 0 0 8px rgba(248,184,0,0.4); }
+.ticket-field-value.big { font-size: 20px; }
+.stub-label { font-size: 10px; color: rgba(200,210,255,0.5); letter-spacing: 2px; text-align: center; }
+.stub-stars { font-size: 22px; text-align: center; filter: drop-shadow(0 0 6px rgba(255,241,118,0.7)); animation: bounce 1.5s ease-in-out infinite; }
+.stub-seat { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 700; color: var(--nebula-cyan); text-align: center; letter-spacing: 1px; }
+.stub-admit { font-family: 'Press Start 2P', monospace; font-size: 7px; color: rgba(192,77,240,0.8); text-shadow: 0 0 6px rgba(192,77,240,0.5); text-align: center; letter-spacing: 1px; line-height: 1.8; }
+.ticket-bottom-stripe { height: 4px; background: linear-gradient(90deg, var(--nebula-purple), var(--nebula-cyan), var(--nebula-purple)); }
+
+.pipes-row { display:flex; justify-content:center; gap:80px; padding:10px 20px 0; overflow:hidden; }
+.pipe-deco { text-align:center; }
+.pipe-top { width:52px; height:20px; background:linear-gradient(90deg,#6bdf30,var(--pipe),#2d7210); border:3px solid #000; box-shadow:inset -4px -2px 0 var(--pipe-dark); margin:0 auto; position:relative; z-index:1; }
+.pipe-body { width:40px; height:50px; background:linear-gradient(90deg,#55cc20,var(--pipe),#2d7210); border:3px solid #000; border-top:none; box-shadow:inset -4px 0 0 var(--pipe-dark); margin:0 auto; }
+
+.footer-space { background:rgba(3,1,10,0.97); border-top:2px solid rgba(192,77,240,0.4); padding:40px 20px 50px; text-align:center; position:relative; overflow:hidden; }
+.footer-space::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--nebula-purple),var(--nebula-cyan),var(--nebula-purple),transparent); }
+.footer-chars { margin-bottom:16px; }
+.footer-char { font-size:28px; display:inline-block; animation:bounce 1s ease-in-out infinite; margin:0 10px; filter:drop-shadow(0 0 6px rgba(255,241,118,0.6)); }
+.footer-char:nth-child(2){animation-delay:.2s}
+.footer-char:nth-child(3){animation-delay:.4s}
+.footer-char:nth-child(4){animation-delay:.6s}
+.footer-char:nth-child(5){animation-delay:.8s}
+.footer-text { font-family:'Press Start 2P',monospace; font-size:8px; color:rgba(180,190,255,0.6); text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000; line-height:2.8; letter-spacing:1px; }
+
+/* ── 手機版全面優化 ── */
+@media(max-width:600px){
+  /* Hero */
+  .hero { padding: 36px 16px 20px; }
+  .luma { font-size: 22px; }
+  .luma:nth-child(2), .luma:nth-child(4) { font-size: 17px; }
+  .luma-row { gap: 8px; margin-bottom: 12px; }
+  .hero-eyebrow { font-size: 6px; letter-spacing: 1px; margin-bottom: 10px; }
+  .hero-title { font-size: clamp(15px, 5.5vw, 26px); line-height: 1.65; margin-bottom: 10px; }
+  .hero-sub { font-size: 7px; letter-spacing: 1px; }
+
+  /* Info bar */
+  .info-item { padding: 8px 14px; }
+  .info-label { font-size: 10px; }
+  .info-value { font-size: 15px; }
+
+  /* Ticket — 直排 */
+  .ticket-wrap { padding: 0 12px; }
+  .ticket-main { grid-template-columns: 1fr; }
+  .ticket-left { padding: 14px 14px 16px; }
+  .ticket-title { font-size: 17px; margin-bottom: 12px; }
+  .ticket-fields { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .ticket-field-label { font-size: 9px; }
+  .ticket-field-value { font-size: 14px; }
+  .ticket-field-value.big { font-size: 16px; }
+  .ticket-right {
+    border-left: none;
+    border-top: 2px dashed rgba(192,77,240,0.35);
+    flex-direction: row;
+    min-width: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-around;
+  }
+
+  /* Sections */
+  .container { padding: 20px 14px 60px; }
+  .section { margin-top: 32px; }
+  .section-header { gap: 10px; margin-bottom: 14px; }
+  .q-block { width: 38px; height: 38px; font-size: 15px; }
+  .section-title { font-size: clamp(11px, 4vw, 16px); }
+
+  /* Notice cards — 單欄 */
+  .notice-grid { grid-template-columns: 1fr; gap: 8px; }
+  .notice-card { padding: 13px 13px; gap: 10px; }
+  .notice-icon { font-size: 20px; }
+  .notice-text { font-size: 13px; line-height: 1.85; }
+
+  /* Timeline */
+  .timeline { padding-left: 42px; }
+  .timeline::before { left: 13px; width: 11px; }
+  .timeline-item { padding: 12px 13px; margin-bottom: 9px; }
+  .timeline-item::before { left: -27px; font-size: 12px; }
+  .timeline-time { font-size: 18px; }
+  .timeline-desc { font-size: 13px; line-height: 1.75; }
+
+  /* Lookup */
+  .lookup-box { padding: 20px 14px 24px; }
+  .lookup-desc { font-size: 13px; line-height: 1.85; margin-bottom: 20px; }
+  .field-label { font-size: 11px; }
+  .field-input {
+    font-size: 18px;        /* 防止 iOS 自動縮放 */
+    padding: 14px 14px;
+    min-height: 54px;
+  }
+  .btn-lookup {
+    font-size: 15px;
+    padding: 16px;
+    letter-spacing: 2px;
+    min-height: 56px;
+    margin-top: 4px;
+  }
+  .btn-checkin {
+    font-size: 15px;
+    padding: 16px;
+    min-height: 56px;
+  }
+
+  /* Result card */
+  .result-card { padding: 18px 14px; }
+  .result-name { font-size: 17px; }
+  .result-meta { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .meta-box { padding: 11px 8px; }
+  .meta-label { font-size: 10px; }
+  .meta-value { font-size: 14px; }
+  .result-item { font-size: 13px; padding: 9px 11px; }
+  .checkin-success { font-size: 15px; padding: 20px 14px; }
+
+  /* Pipes & footer */
+  .pipes-row { gap: 24px; }
+  .footer-char { font-size: 20px; margin: 0 5px; }
+  .footer-text { font-size: 6.5px; line-height: 2.5; }
+}
+
+@media(max-width:390px){
+  .hero-title { font-size: 14px; line-height: 1.7; }
+  .ticket-field-value.big { font-size: 14px; }
+  .section-title { font-size: 11px; }
+  .timeline-time { font-size: 16px; }
+  .result-name { font-size: 15px; }
+}
+
+/* 觸控裝置：移除 hover 特效、放大點擊區域 */
+@media(hover:none){
+  .notice-card:hover { transform: none; border-left-color: var(--nebula-purple); }
+  .timeline-item:hover { transform: none; }
+  .btn-lookup, .btn-checkin { min-height: 56px; }
+  .field-input { min-height: 54px; font-size: 18px; }
+  .q-block:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="nebula-bg"></div>
+<div class="nebula-overlay"></div>
+<canvas id="starfield"></canvas>
+
+<div class="hero">
+  <div class="luma-row">
+    <span class="luma">✦</span><span class="luma">🌟</span><span class="luma">✦</span><span class="luma">🌟</span><span class="luma">✦</span>
+  </div>
+  <span class="hero-eyebrow">★ THE SUPER MARIO GALAXY MOVIE · 中文版 · 2026 ★</span>
+  <div class="hero-title">
+    <span class="star">★</span> 超級瑪利歐銀河電影版-中文版 <span class="star">★</span><br>
+    <span style="font-size:0.65em;color:#ccd6ff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;">親子電影包場</span><br>觀影行前通知
+  </div>
+  <div class="hero-sub">PRE-SCREENING NOTICE · GALAXY WORLD 1-1</div>
+</div>
+
+<div class="ticket-wrap">
+  <div class="ticket">
+    <div class="ticket-stripe"></div>
+    <div class="ticket-main">
+      <div class="ticket-left">
+        <span class="ticket-movie-tag">🎬 ADMIT ONE · 場次資訊</span>
+        <div class="ticket-title">超級瑪利歐銀河電影版<br><span>-中文版-</span></div>
+        <div class="ticket-fields">
+          <div><div class="ticket-field-label">放映日期</div><div class="ticket-field-value big">115/4/18（六）</div></div>
+          <div><div class="ticket-field-label">放映時間</div><div class="ticket-field-value big">10:30</div></div>
+          <div><div class="ticket-field-label">放映影城</div><div class="ticket-field-value">內湖哈拉影城</div></div>
+          <div><div class="ticket-field-label">放映廳別</div><div class="ticket-field-value">當日公佈</div></div>
+        </div>
+      </div>
+      <div class="ticket-right">
+        <div class="stub-stars">🌟</div>
+        <div class="stub-label">GALAXY</div>
+        <div class="stub-seat">自由入座</div>
+        <div class="stub-label">MOVIE</div>
+        <div class="stub-stars" style="font-size:16px;animation-delay:.4s">⭐</div>
+        <div class="stub-admit">ADMIT<br>ONE</div>
+      </div>
+    </div>
+    <div class="ticket-perf"><div class="perf-line"></div></div>
+    <div style="padding:10px 24px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span style="font-size:11px;color:rgba(200,210,255,0.5);letter-spacing:2px;">片長：98 分鐘</span>
+      <span style="color:rgba(192,77,240,0.4);font-size:10px;">✦</span>
+      <span style="font-size:11px;color:rgba(200,210,255,0.5);letter-spacing:2px;">中文字幕</span>
+      <span style="color:rgba(192,77,240,0.4);font-size:10px;">✦</span>
+      <span style="font-size:11px;color:rgba(200,210,255,0.5);letter-spacing:2px;">親子包場</span>
+    </div>
+    <div class="ticket-bottom-stripe"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section" style="animation-delay:.1s">
+    <div class="section-header"><div class="q-block">?</div><div class="section-title">事前注意事項</div></div>
+    <div class="notice-grid">
+      <div class="notice-card"><div class="notice-icon">🎟️</div><div class="notice-text">入場憑本通知頁面之<strong>報到成功畫面</strong>入場，請務必完成下方套餐領取與報到，無法補辦。</div></div>
+      <div class="notice-card"><div class="notice-icon">⏰</div><div class="notice-text">請於 <strong>10:00 開放入場後</strong>盡快完成報到並領取套餐，<strong>10:25 報到截止</strong>，逾時者請在放映廳門口自行取餐後進入。</div></div>
+      <div class="notice-card"><div class="notice-icon">👶</div><div class="notice-text">本場次為<strong>親子包場</strong>，自由入座。若是初次觀影的孩子，建議<strong>提早抵達</strong>讓孩子先適應環境。</div></div>
+      <div class="notice-card"><div class="notice-icon">🤫</div><div class="notice-text">放映期間請<strong>保持手機靜音</strong>，螢幕亮度調至最低，避免影響其他觀眾觀影體驗。</div></div>
+      <div class="notice-card"><div class="notice-icon">🍿</div><div class="notice-text">套餐飲食請於<strong>放映前</strong>享用完畢，電影開始後廳內請勿飲食，以維護環境整潔。</div></div>
+      <div class="notice-card"><div class="notice-icon">🚫</div><div class="notice-text">場館禁止攝影錄影，外帶食物及寵物<strong>不得入場</strong>，請多配合。</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="animation-delay:.15s">
+    <div class="section-header"><div class="q-block">?</div><div class="section-title">當日流程</div></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-time">10:00</div><div class="timeline-desc"><strong>開放入場與報到</strong>　自由入座，若初次觀影，建議提早抵達讓孩子適應環境。</div></div>
+      <div class="timeline-item"><div class="timeline-time">10:25</div><div class="timeline-desc"><strong>報到截止</strong>　逾時者請在放映廳門口自行取餐後進入。</div></div>
+      <div class="timeline-item"><div class="timeline-time">10:30</div><div class="timeline-desc"><strong>正片開始</strong>　片長 98 分鐘，中途無休息，請事先使用洗手間。</div></div>
+      <div class="timeline-item"><div class="timeline-time">12:00</div><div class="timeline-desc"><strong>電影結束</strong>　請記得攜帶隨身物品，保持環境整潔。</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="animation-delay:.25s">
+    <div class="section-header"><div class="q-block">?</div><div class="section-title">套餐查詢 & 報到</div></div>
+    <div class="lookup-box">
+      <p class="lookup-desc">輸入您的 <strong>手機後三碼</strong>，即可查詢您的專屬套餐內容。<br>確認後點擊「完成領取・報到」，系統將記錄您的報到狀態 🌟</p>
+      <div style="margin-bottom:20px;">
+        <label class="field-label">▶ 手機後三碼</label>
+        <input class="field-input" type="tel" id="inputCode" placeholder="請輸入手機後三碼，例：123" maxlength="3" inputmode="numeric" />
+      </div>
+      <button class="btn-lookup" onclick="lookup()"><span>🌟</span><span>查詢套餐</span><span>🌟</span></button>
+      <div class="result-area" id="resultArea"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pipes-row">
+  <div class="pipe-deco"><div class="pipe-top"></div><div class="pipe-body"></div></div>
+  <div class="pipe-deco"><div class="pipe-top"></div><div class="pipe-body"></div></div>
+  <div class="pipe-deco"><div class="pipe-top"></div><div class="pipe-body"></div></div>
+</div>
+
+<div class="footer-space">
+  <div class="footer-chars">
+    <span class="footer-char">🍄</span><span class="footer-char">⭐</span><span class="footer-char">🌟</span><span class="footer-char">⭐</span><span class="footer-char">🍄</span>
+  </div>
+  <div class="footer-text">© 2026 THE SUPER MARIO GALAXY MOVIE<br>如有疑問請聯絡主辦單位 ★ IT'S-A ME, MARIO!</div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ══ Firebase 設定 ══
+const firebaseConfig = {
+  apiKey: "AIzaSyB_VeRo1ezcu_qsjTJKSIhCR2IMkysrpfo",
+  authDomain: "movie-2cd4d.firebaseapp.com",
+  projectId: "movie-2cd4d",
+  storageBucket: "movie-2cd4d.firebasestorage.app",
+  messagingSenderId: "154524995315",
+  appId: "1:154524995315:web:cfc5a02426e3e715783186",
+  measurementId: "G-MG40EYL1Z0"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ══ 完整賓客資料（用於批次匯入）══
+const GUESTS_DATA = {
+  "330":{"name":"黃于瑄","phone":"0933920330","count":4,"amount":1280,"items":["套餐 1｜🍿 綜合口味 ＋ 🥤 雪碧","套餐 2｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🥤 可樂","套餐 4｜🍿 綜合口味 ＋ 🥤 雪碧"],"checkedIn":false},
+  "376":{"name":"劉玨琳","phone":"0911290376","count":4,"amount":1280,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 甜味 ＋ 🍋 檸檬紅茶","套餐 3｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 4｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "312":{"name":"林泰辰","phone":"0955050312","count":2,"amount":640,"items":["套餐 1｜🍿 甜味 ＋ 🍵 無糖綠茶","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁"],"checkedIn":false},
+  "338":{"name":"呂學瑋","phone":"0916877338","count":3,"amount":960,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 3｜🍿 甜味 ＋ 🥤 雪碧"],"checkedIn":false},
+  "727":{"name":"許慧民","phone":"0975061727","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🥤 可樂","套餐 2｜🍿 甜味 ＋ 🍋 檸檬紅茶","套餐 3｜🍿 鹹味 ＋ 🥤 可樂","套餐 4｜🍿 鹹味 ＋ 🥤 雪碧"],"checkedIn":false},
+  "722":{"name":"李于皇","phone":"0921076722","count":4,"amount":1280,"items":["套餐 1｜🍿 綜合口味 ＋ 🍵 無糖綠茶","套餐 2｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 4｜🍿 綜合口味 ＋ 🥤 雪碧"],"checkedIn":false},
+  "071":{"name":"王詩瑋","phone":"0919978071","count":4,"amount":1280,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🥤 可樂","套餐 4｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "750":{"name":"李怡文","phone":"0975683750","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 3｜🍿 甜味 ＋ 🍵 無糖綠茶","套餐 4｜🍿 甜味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "817":{"name":"陳淯芊","phone":"0983158817","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🍋 檸檬紅茶","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 4｜🍿 綜合口味 ＋ 🥤 可樂"],"checkedIn":false},
+  "583":{"name":"洪大千","phone":"0926189583","count":3,"amount":960,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🧃 蘋果汁"],"checkedIn":false},
+  "301":{"name":"蔡心怡","phone":"0930890301","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 3｜🍿 鹹味 ＋ 🥤 可樂","套餐 4｜🍿 鹹味 ＋ 🥤 可樂"],"checkedIn":false},
+  "689":{"name":"曾唯鈞（海晨媽）","phone":"0910219689","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 3｜🍿 鹹味 ＋ 🍵 無糖綠茶","套餐 4｜🍿 綜合口味 ＋ 🥤 可樂"],"checkedIn":false},
+  "615":{"name":"江茵儒","phone":"0987930615","count":2,"amount":640,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "751":{"name":"李允平","phone":"0921621751","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🥤 可樂","套餐 3｜🍿 綜合口味 ＋ 🥤 雪碧","套餐 4｜🍿 甜味 ＋ 🍋 檸檬紅茶"],"checkedIn":false},
+  "529":{"name":"梁家豪","phone":"0936345529","count":4,"amount":1280,"items":["套餐 1｜🍿 綜合口味 ＋ 🥤 可樂","套餐 2｜🍿 綜合口味 ＋ 🍵 無糖綠茶","套餐 3｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 4｜🍿 綜合口味 ＋ 🧃 蘋果汁"],"checkedIn":false},
+  "700":{"name":"張凱西","phone":"0955909700","count":4,"amount":1280,"items":["套餐 1｜🍿 甜味 ＋ 🥤 雪碧","套餐 2｜🍿 甜味 ＋ 🥤 可樂","套餐 3｜🍿 綜合口味 ＋ 🥤 可樂","套餐 4｜🍿 甜味 ＋ 🍋 檸檬紅茶"],"checkedIn":false},
+  "785":{"name":"陳盈今","phone":"0922763785","count":3,"amount":960,"items":["套餐 1｜🍿 甜味 ＋ 🧃 蘋果汁","套餐 2｜🍿 鹹味 ＋ 🍋 檸檬紅茶","套餐 3｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "113":{"name":"楊喻卉","phone":"0933604113","count":2,"amount":640,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false},
+  "698":{"name":"塗尤吟","phone":"0979699698","count":3,"amount":960,"items":["套餐 1｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 2｜🍿 綜合口味 ＋ 🧃 蘋果汁","套餐 3｜🍿 綜合口味 ＋ 🍵 無糖綠茶"],"checkedIn":false}
+};
+
+// ══ 星空動畫 ══
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+const stars = Array.from({length:240}, () => ({
+  x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.8 + 0.2, speed: Math.random() * 0.15 + 0.03,
+  tw: Math.random() * Math.PI * 2, twS: Math.random() * 0.025 + 0.008,
+  color: ['#e8f4ff','#c0d8ff','#fff9c0','#ffd0f0','#d0f0ff'][Math.floor(Math.random()*5)],
+}));
+const shooting = [];
+setInterval(() => { shooting.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height*0.5, len:Math.random()*120+60, spd:Math.random()*6+4, angle:Math.PI/4+(Math.random()-0.5)*0.3, life:1, decay:Math.random()*0.015+0.01 }); }, 3800);
+function draw() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s => {
+    s.tw += s.twS; const a = 0.35 + 0.65 * Math.abs(Math.sin(s.tw));
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = s.color; ctx.globalAlpha = a; ctx.fill();
+    s.y += s.speed; if (s.y > canvas.height) { s.y = 0; s.x = Math.random()*canvas.width; }
+  });
+  for (let i = shooting.length-1; i >= 0; i--) {
+    const ss = shooting[i];
+    const dx = Math.cos(ss.angle)*ss.len*ss.life, dy = Math.sin(ss.angle)*ss.len*ss.life;
+    const g = ctx.createLinearGradient(ss.x,ss.y,ss.x-dx,ss.y-dy);
+    g.addColorStop(0,`rgba(255,255,255,${ss.life})`); g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.beginPath(); ctx.moveTo(ss.x,ss.y); ctx.lineTo(ss.x-dx,ss.y-dy);
+    ctx.strokeStyle=g; ctx.lineWidth=2; ctx.globalAlpha=ss.life; ctx.stroke();
+    ss.x += Math.cos(ss.angle)*ss.spd; ss.y += Math.sin(ss.angle)*ss.spd;
+    ss.life -= ss.decay; if (ss.life<=0) shooting.splice(i,1);
+  }
+  ctx.globalAlpha = 1; requestAnimationFrame(draw);
+}
+draw();
+
+// ══ Q-block 互動 ══
+document.querySelectorAll('.q-block').forEach(b => {
+  b.addEventListener('click', () => {
+    const star = document.createElement('div');
+    star.textContent = '🌟';
+    star.style.cssText = `position:fixed;font-size:28px;pointer-events:none;z-index:9999;left:${b.getBoundingClientRect().left+8}px;top:${b.getBoundingClientRect().top}px;transition:transform 0.7s ease,opacity 0.7s ease;`;
+    document.body.appendChild(star);
+    requestAnimationFrame(() => { star.style.transform='translateY(-80px)'; star.style.opacity='0'; });
+    setTimeout(()=>star.remove(), 700);
+  });
+});
+
+// ══ 管理員批次匯入（第一次使用時執行）══
+window.importGuests = async function() {
+  const btn = document.getElementById('importBtn');
+  btn.textContent = '⏳ 匯入中...'; btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    Object.entries(GUESTS_DATA).forEach(([code, data]) => {
+      batch.set(doc(db, 'guests', code), data);
+    });
+    await batch.commit();
+    btn.textContent = '✅ 匯入成功！19 筆資料已寫入';
+    btn.style.background = 'linear-gradient(135deg,#1a7a3c,#27dc78,#1a7a3c)';
+    btn.style.color = '#000';
+  } catch(e) {
+    btn.textContent = '❌ 匯入失敗：' + e.message;
+    btn.disabled = false;
+  }
+};
+
+// ══ 套餐查詢（從 Firestore 讀取）══
+let cur = null;
+
+window.lookup = async function() {
+  const code = document.getElementById("inputCode").value.trim();
+  const area = document.getElementById("resultArea");
+  if (!code) { area.innerHTML=`<div class="error-msg">⚠ 請輸入手機後三碼！</div>`; return; }
+  if (!/^\d{3}$/.test(code)) { area.innerHTML=`<div class="error-msg">⚠ 請輸入 3 位數字！</div>`; return; }
+
+  area.innerHTML = `<div class="error-msg" style="color:#00d4ff;border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.06);">🌀 查詢中...</div>`;
+
+  try {
+    const snap = await getDoc(doc(db, 'guests', code));
+    if (!snap.exists()) {
+      area.innerHTML=`<div class="error-msg">❌ 查無此資料<br>請確認手機後三碼是否正確</div>`;
+      cur = null; return;
+    }
+    cur = code;
+    area.innerHTML = buildResult(snap.data());
+  } catch(e) {
+    area.innerHTML=`<div class="error-msg">⚠ 連線失敗，請稍後再試</div>`;
+  }
+};
+
+function buildResult(r) {
+  const checked = r.checkedIn;
+  const items = r.items.map(i=>`<div class="result-item"><span style="font-size:16px">${i.split('｜')[0]}</span><span>${i.split('｜')[1]||''}</span></div>`).join('');
+  const action = checked
+    ? `<div class="checkin-success">🌟 LEVEL CLEAR！<br>報到完成，歡迎入場！請享受銀河冒險 🚀</div>`
+    : `<button class="btn-checkin" onclick="checkIn()">🌟 完成領取・報到 🌟</button>`;
+  return `<div class="result-card ${checked?'checked-in':''}">
+    <div class="result-name">🎮 ${r.name} 您好！</div>
+    <span class="result-status ${checked?'done':'pending'}">${checked?'✅ 已報到':'⏳ 待報到'}</span>
+    <div class="result-meta">
+      <div class="meta-box"><div class="meta-label">👥 入場人數</div><div class="meta-value">${r.count} 人</div></div>
+      <div class="meta-box"><div class="meta-label">💺 入座方式</div><div class="meta-value">自由入座</div></div>
+    </div>
+    <div class="result-items">${items}</div>
+    ${action}
+  </div>`;
+}
+
+// ══ 報到（寫入 Firestore）══
+window.checkIn = async function() {
+  if (!cur) return;
+  const btn = document.querySelector('.btn-checkin');
+  if (btn) { btn.textContent = '⏳ 報到中...'; btn.disabled = true; }
+  try {
+    await setDoc(doc(db, 'guests', cur), { checkedIn: true }, { merge: true });
+    // 重新讀取最新資料後更新畫面
+    const snap = await getDoc(doc(db, 'guests', cur));
+    document.getElementById("resultArea").innerHTML = buildResult(snap.data());
+  } catch(e) {
+    if (btn) { btn.textContent = '❌ 報到失敗，請重試'; btn.disabled = false; }
+  }
+};
+
+document.addEventListener("keydown", e => { if(e.key==="Enter") window.lookup(); });
+</script>
+
+<!-- 管理員匯入按鈕（隱藏在頁尾，連按五下 footer 星星顯示）-->
+<div id="adminPanel" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;text-align:center;">
+  <button id="importBtn" onclick="importGuests()"
+    style="background:linear-gradient(135deg,var(--galaxy-purple),#7b2fd4);border:3px solid #000;box-shadow:4px 4px 0 #000;color:white;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;cursor:pointer;letter-spacing:2px;">
+    🚀 批次匯入 19 筆賓客資料
+  </button>
+</div>
+<script>
+// 連按 5 下 footer 顯示管理員面板
+let tapCount = 0, tapTimer;
+document.querySelector('.footer-chars').addEventListener('click', () => {
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => tapCount = 0, 2000);
+  if (tapCount >= 5) {
+    document.getElementById('adminPanel').style.display = 'block';
+    tapCount = 0;
+  }
+});
+</script>
+</body>
+</html>
