@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -347,15 +346,11 @@ body {
 @keyframes bannerPulse { 0%,100%{box-shadow:0 0 24px rgba(248,184,0,0.3),0 0 0 2px rgba(248,184,0,0.4)} 50%{box-shadow:0 0 48px rgba(248,184,0,0.6),0 0 0 2px rgba(248,184,0,0.8)} }
 
 .costume-banner {
-  max-width: 820px; margin: 20px auto 0; padding: 0 20px;
-}
-.costume-banner > div:first-child,
-.costume-banner > div:last-child {
-  /* handled by marquee class */
+  max-width: 820px; margin: 32px auto 32px; padding: 0 20px;
 }
 .costume-marquee {
   display: flex; justify-content: center; gap: 12px;
-  font-size: 20px; padding: 6px 0;
+  font-size: 22px; padding: 8px 0;
   filter: drop-shadow(0 0 6px rgba(255,241,118,0.6));
 }
 .costume-marquee span { animation: marqueeFloat 1.5s ease-in-out infinite; }
@@ -372,7 +367,7 @@ body {
   background: linear-gradient(135deg, rgba(59,28,110,0.95), rgba(30,10,60,0.98));
   border: 2px solid var(--gold);
   box-shadow: 0 0 32px rgba(248,184,0,0.25), 4px 4px 0 #000;
-  padding: 20px 24px;
+  padding: 28px 28px;
   text-align: center;
   animation: bannerPulse 3s ease-in-out infinite;
   position: relative;
@@ -385,28 +380,28 @@ body {
 }
 .costume-title {
   font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(15px, 3.5vw, 20px);
+  font-size: clamp(17px, 4vw, 23px);
   font-weight: 700;
   color: var(--luma-yellow);
   text-shadow: 0 0 12px rgba(248,184,0,0.6);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   letter-spacing: 1px;
 }
 .costume-desc {
   font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(13px, 2.5vw, 15px);
+  font-size: clamp(14px, 2.8vw, 17px);
   color: #ccd6ff;
-  line-height: 2;
+  line-height: 2.2;
 }
 .costume-highlight {
   color: var(--luma-yellow);
   font-weight: 700;
-  font-size: clamp(13px, 2.5vw, 15px);
+  font-size: clamp(14px, 2.8vw, 17px);
 }
 @media(max-width:600px){
-  .costume-banner { padding: 0 12px; margin-top: 14px; }
-  .costume-content { padding: 16px 14px; }
-  .costume-marquee { gap: 8px; font-size: 16px; }
+  .costume-banner { padding: 0 12px; margin: 24px auto 24px; }
+  .costume-content { padding: 20px 16px; }
+  .costume-marquee { gap: 8px; font-size: 18px; }
 }
 </style>
 </head>
@@ -434,10 +429,11 @@ body {
     <span>⭐</span><span>👗</span><span>⭐</span><span>🎮</span><span>⭐</span><span>👗</span><span>⭐</span><span>🎮</span><span>⭐</span>
   </div>
   <div class="costume-content">
-    <div class="costume-title">🎨 歡迎穿著瑪利歐配色服裝一起來！</div>
+    <div class="costume-title">🎨 歡迎大小朋友一起用穿搭加入這趟銀河冒險！</div>
     <div class="costume-desc">
-      耀西綠 🟢 瑪利歐紅 🔴 或直接裝扮成角色前來都超歡迎！<br>
-      <span class="costume-highlight">✨ 當日說不定會有神秘嘉賓可以一起合影唷 📸</span>
+      無論是穿上 耀西綠 🟢、瑪利歐紅 🔴，還是打扮成可愛角色登場，<br>
+      一起和瑪利歐進入銀河冒險之旅吧 🚀<br>
+      <span class="costume-highlight">✨ 當天說不定還有神秘嘉賓驚喜現身呢 ✨</span>
     </div>
   </div>
   <div class="costume-marquee">
@@ -456,7 +452,7 @@ body {
           <div><div class="ticket-field-label">放映日期</div><div class="ticket-field-value big">115/4/18（六）</div></div>
           <div><div class="ticket-field-label">放映時間</div><div class="ticket-field-value big">10:30</div></div>
           <div><div class="ticket-field-label">放映影城</div><div class="ticket-field-value">內湖哈拉影城</div></div>
-          <div><div class="ticket-field-label">放映廳別</div><div class="ticket-field-value">當日公佈</div></div>
+          <div><div class="ticket-field-label">放映廳別</div><div class="ticket-field-value">四樓七廳</div></div>
         </div>
       </div>
       <div class="ticket-right">
@@ -488,7 +484,7 @@ body {
       <div class="notice-card"><div class="notice-icon">⏰</div><div class="notice-text">請於 <strong>10:00 開放入場後</strong>盡快完成報到並領取套餐，<strong>10:25 報到截止</strong>，逾時者請在放映廳門口自行取餐後進入。</div></div>
       <div class="notice-card"><div class="notice-icon">👶</div><div class="notice-text">本場次為<strong>親子包場</strong>，自由入座。若是初次觀影的孩子，建議<strong>提早抵達</strong>讓孩子先適應環境。</div></div>
       <div class="notice-card"><div class="notice-icon">🤫</div><div class="notice-text">放映期間請記得將手機調成<strong>靜音</strong>，<strong>輕聲交談</strong>。在友善的<strong>親子電影</strong>環境當中，讓孩子練習做個有禮貌的<strong>小小觀眾</strong>，好好享受電影，也<strong>尊重其他人觀影的時光</strong>。</div></div>
-      <div class="notice-card"><div class="notice-icon">🍿</div><div class="notice-text">散場後請隨手將餐飲垃圾帶出廳外，投入廳外垃圾桶，大家一起維護環境整潔 🙏</div></div>
+      <div class="notice-card"><div class="notice-icon">🍿</div><div class="notice-text">散場後請隨手將<strong>餐飲垃圾帶出廳外</strong>，投入廳外垃圾桶，大家一起<strong>維護環境整潔</strong> 🙏</div></div>
 
     </div>
   </div>
