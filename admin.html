@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理員後台｜瑪利歐銀河電影包場</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#03010a; font-family:'Noto Sans TC',sans-serif; color:#fff; min-height:100vh; padding:24px 16px 60px; }
+
+h1 {
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(12px,3vw,20px);
+  color:#fff176;
+  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+  text-align:center; margin-bottom:6px;
+}
+.subtitle { text-align:center; font-size:13px; color:rgba(200,210,255,0.6); margin-bottom:24px; }
+
+/* 統計列 */
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:600px; margin:0 auto 24px; }
+.stat-box { background:rgba(10,5,32,0.9); border:2px solid rgba(192,77,240,0.4); box-shadow:3px 3px 0 #000; padding:14px 10px; text-align:center; }
+.stat-num { font-size:28px; font-weight:700; }
+.stat-label { font-size:11px; color:rgba(200,210,255,0.6); margin-top:4px; letter-spacing:1px; }
+.stat-box.total .stat-num { color:#00d4ff; }
+.stat-box.done .stat-num { color:#27dc78; }
+.stat-box.pending .stat-num { color:#f8b800; }
+
+/* 篩選按鈕 */
+.filter-row { display:flex; justify-content:center; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.filter-btn { background:rgba(10,5,32,0.9); border:2px solid rgba(192,77,240,0.4); color:rgba(200,210,255,0.7); font-family:'Noto Sans TC',sans-serif; font-size:13px; font-weight:700; padding:8px 18px; cursor:pointer; transition:all 0.15s; }
+.filter-btn.active { background:rgba(59,28,110,0.9); border-color:#c04df0; color:#fff176; box-shadow:3px 3px 0 #000; }
+
+/* 名單表格 */
+.table-wrap { max-width:800px; margin:0 auto; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th { background:rgba(59,28,110,0.95); color:#fff176; font-size:12px; letter-spacing:1px; padding:12px 10px; text-align:left; border-bottom:2px solid rgba(192,77,240,0.5); white-space:nowrap; }
+td { padding:12px 10px; font-size:14px; border-bottom:1px solid rgba(192,77,240,0.15); vertical-align:middle; }
+tr:hover td { background:rgba(59,28,110,0.2); }
+tr.checked td { background:rgba(39,220,120,0.05); }
+
+.badge { display:inline-block; font-size:11px; font-weight:700; padding:4px 10px; border:2px solid #000; letter-spacing:1px; }
+.badge.done { background:#27dc78; color:#000; }
+.badge.pending { background:#f8b800; color:#000; }
+
+.btn-toggle { font-family:'Noto Sans TC',sans-serif; font-size:11px; font-weight:700; padding:5px 12px; border:2px solid #000; cursor:pointer; transition:all 0.1s; letter-spacing:1px; }
+.btn-toggle.undo { background:rgba(255,100,100,0.15); border-color:rgba(255,100,100,0.4); color:rgba(255,120,120,0.9); }
+.btn-toggle.checkin { background:rgba(39,220,120,0.15); border-color:rgba(39,220,120,0.4); color:#27dc78; }
+.btn-toggle:active { transform:translate(2px,2px); }
+
+.refresh-btn {
+  display:block; margin:0 auto 20px;
+  background:linear-gradient(135deg,#3b1c6e,#7b2fd4);
+  border:2px solid #000; box-shadow:3px 3px 0 #000;
+  color:#fff; font-family:'Noto Sans TC',sans-serif;
+  font-size:13px; font-weight:700; padding:10px 24px;
+  cursor:pointer; letter-spacing:2px;
+}
+.refresh-btn:active { transform:translate(3px,3px); box-shadow:0 0 0 #000; }
+
+.loading { text-align:center; color:rgba(200,210,255,0.5); padding:40px; font-size:14px; }
+.progress-bar { max-width:600px; margin:0 auto 20px; background:rgba(10,5,32,0.9); border:2px solid rgba(192,77,240,0.4); height:12px; box-shadow:3px 3px 0 #000; }
+.progress-fill { height:100%; background:linear-gradient(90deg,#27dc78,#00d4ff); transition:width 0.5s ease; }
+</style>
+</head>
+<body>
+
+<h1>🎬 報到管理後台</h1>
+<p class="subtitle">超級瑪利歐銀河電影版 · 115/4/18（六）10:30 · 四樓七廳</p>
+
+<div class="stats">
+  <div class="stat-box total"><div class="stat-num" id="statTotal">—</div><div class="stat-label">總人數（組）</div></div>
+  <div class="stat-box done"><div class="stat-num" id="statDone">—</div><div class="stat-label">✅ 已報到</div></div>
+  <div class="stat-box pending"><div class="stat-num" id="statPending">—</div><div class="stat-label">⏳ 未報到</div></div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<button class="refresh-btn" onclick="loadData()">🔄 重新整理</button>
+
+<div class="filter-row">
+  <button class="filter-btn active" onclick="setFilter('all', this)">全部</button>
+  <button class="filter-btn" onclick="setFilter('done', this)">✅ 已報到</button>
+  <button class="filter-btn" onclick="setFilter('pending', this)">⏳ 未報到</button>
+</div>
+
+<div class="table-wrap">
+  <div class="loading" id="loading">🌀 載入中...</div>
+  <table id="guestTable" style="display:none">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>姓名</th>
+        <th>人數</th>
+        <th>狀態</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB_VeRo1ezcu_qsjTJKSIhCR2IMkysrpfo",
+  authDomain: "movie-2cd4d.firebaseapp.com",
+  projectId: "movie-2cd4d",
+  storageBucket: "movie-2cd4d.firebasestorage.app",
+  messagingSenderId: "154524995315",
+  appId: "1:154524995315:web:cfc5a02426e3e715783186"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let allGuests = [];
+let currentFilter = 'all';
+
+window.loadData = async function() {
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('guestTable').style.display = 'none';
+  try {
+    const snap = await getDocs(collection(db, 'guests'));
+    allGuests = [];
+    snap.forEach(d => allGuests.push({ id: d.id, ...d.data() }));
+    allGuests.sort((a,b) => a.name.localeCompare(b.name, 'zh-TW'));
+    updateStats();
+    renderTable();
+  } catch(e) {
+    document.getElementById('loading').textContent = '❌ 載入失敗：' + e.message;
+  }
+};
+
+function updateStats() {
+  const total = allGuests.length;
+  const done = allGuests.filter(g => g.checkedIn).length;
+  const pending = total - done;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('progressFill').style.width = (total ? (done/total*100) : 0) + '%';
+}
+
+function renderTable() {
+  const filtered = currentFilter === 'all' ? allGuests
+    : currentFilter === 'done' ? allGuests.filter(g => g.checkedIn)
+    : allGuests.filter(g => !g.checkedIn);
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = filtered.map((g, i) => `
+    <tr class="${g.checkedIn ? 'checked' : ''}">
+      <td style="color:rgba(200,210,255,0.4);font-size:12px">${i+1}</td>
+      <td style="font-weight:700">${g.name}</td>
+      <td style="color:#00d4ff;font-weight:700">${g.count} 人</td>
+      <td><span class="badge ${g.checkedIn ? 'done' : 'pending'}">${g.checkedIn ? '✅ 已報到' : '⏳ 未報到'}</span></td>
+      <td><button class="btn-toggle ${g.checkedIn ? 'undo' : 'checkin'}" onclick="toggleCheckIn('${g.id}', ${g.checkedIn})">${g.checkedIn ? '取消報到' : '手動報到'}</button></td>
+    </tr>
+  `).join('');
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('guestTable').style.display = 'table';
+}
+
+window.setFilter = function(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+};
+
+window.toggleCheckIn = async function(id, current) {
+  try {
+    await setDoc(doc(db, 'guests', id), { checkedIn: !current }, { merge: true });
+    const guest = allGuests.find(g => g.id === id);
+    if (guest) guest.checkedIn = !current;
+    updateStats();
+    renderTable();
+  } catch(e) {
+    alert('❌ 操作失敗：' + e.message);
+  }
+};
+
+loadData();
+</script>
+</body>
+</html>
